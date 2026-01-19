@@ -1,0 +1,141 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+    --bg: 248 250 252;
+    --surface: 255 255 255;
+    --border: 226 232 240;
+    --text: 15 23 42;
+    --muted: 100 116 139;
+    --primary: 79 70 229;
+    --primary-hover: 67 56 202;
+    --gold: 245 158 11;
+}
+
+@layer components {
+
+    /* Cards */
+    .card {
+        @apply bg-surface rounded-2xl border border-borderc shadow-sm transition-all duration-300;
+    }
+
+    .card-hover {
+        @apply hover:shadow-md hover:border-borderc transition-all duration-300;
+    }
+
+    /* Buttons */
+    .btn {
+        @apply inline-flex items-center justify-center px-4 py-2 text-sm font-medium transition-all duration-200 active:scale-[0.98] disabled:opacity-50 disabled:pointer-events-none;
+    }
+
+    .btn-primary {
+        @apply btn bg-primary text-white hover:bg-primaryHover shadow-md shadow-primary/20;
+    }
+
+    .btn-secondary {
+        @apply btn bg-textc text-white hover:opacity-90 shadow-sm;
+    }
+
+    .btn-outline {
+        @apply btn bg-surface border border-borderc text-textc hover:bg-bg hover:border-borderc;
+    }
+
+    .btn-danger {
+        @apply btn bg-rose-600 text-white hover:bg-rose-700 shadow-sm shadow-rose-200;
+    }
+
+    .btn-icon {
+        @apply p-2 rounded-xl text-mutedc hover:text-primary hover:bg-primary/10 transition-colors duration-200;
+    }
+
+    /* Forms */
+    .input-base {
+        @apply w-full rounded-xl border-borderc bg-surface px-4 py-2.5 text-sm text-textc transition-all duration-200 focus:ring-4 focus:ring-primary/10 focus:border-primary placeholder:text-mutedc;
+    }
+
+    .input {
+        @apply input-base;
+    }
+
+    .select {
+        @apply input-base pr-10;
+    }
+
+    .textarea {
+        @apply input-base min-h-[100px];
+    }
+
+    /* Badges */
+    .badge {
+        @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold tracking-wide ring-1 ring-inset;
+    }
+
+    .badge-success {
+        @apply badge bg-emerald-50 text-emerald-700 ring-emerald-200;
+    }
+
+    .badge-danger {
+        @apply badge bg-rose-50 text-rose-700 ring-rose-200;
+    }
+
+    .badge-warning {
+        @apply badge bg-gold/10 text-gold ring-gold/20;
+    }
+
+    .badge-neutral {
+        @apply badge bg-bg text-mutedc ring-borderc;
+    }
+
+    .badge-indigo {
+        @apply badge bg-primary/10 text-primary ring-primary/20;
+    }
+
+    /* Table */
+    .table-wrap {
+        @apply overflow-x-auto;
+    }
+
+    .table-custom {
+        @apply w-full text-left border-collapse;
+    }
+
+    .th {
+        @apply px-6 py-4 text-[11px] font-bold text-mutedc uppercase tracking-widest bg-bg border-b border-borderc;
+    }
+
+    .td {
+        @apply px-6 py-4 text-sm text-textc border-b border-borderc/50;
+    }
+
+    .tr-zebra {
+        @apply odd:bg-surface even:bg-bg/40;
+    }
+
+    .tr-hover {
+        @apply hover:bg-primary/5 transition-colors duration-200;
+    }
+
+    /* Modal */
+    .modal-overlay {
+        @apply fixed inset-0 bg-textc/40 backdrop-blur-sm z-[100] flex items-center justify-center p-6;
+    }
+
+    .modal-card {
+        @apply bg-surface rounded-3xl shadow-2xl overflow-hidden max-w-lg w-full transform transition-all;
+    }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+    @apply bg-borderc rounded-full hover:bg-mutedc transition-colors;
+}
